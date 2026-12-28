@@ -1,0 +1,67 @@
+[
+  {
+    "word": "cat",
+    "meaning": "猫",
+    "type": "meaning",
+    "choices": ["狗", "猫", "鱼"]
+  },
+  {
+    "word": "apple",
+    "meaning": "苹果",
+    "type": "picture",
+    "choices": ["apple", "book", "milk"],
+    "choice_meanings": ["苹果", "书", "牛奶"]
+  },
+  {
+    "word": "mother",
+    "meaning": "妈妈",
+    "type": "meaning",
+    "choices": ["爸爸", "老师", "妈妈"]
+  },
+  {
+    "word": "sun",
+    "meaning": "太阳",
+    "type": "picture",
+    "choices": ["moon", "sun", "star"],
+    "choice_meanings": ["月亮", "太阳", "星星"]
+  },
+  {
+    "word": "red",
+    "meaning": "红色",
+    "type": "meaning",
+    "choices": ["红色", "蓝色", "绿色"]
+  },
+  {
+    "word": "fish",
+    "meaning": "鱼",
+    "type": "picture",
+    "choices": ["bird", "duck", "fish"],
+    "choice_meanings": ["鸟", "鸭子", "鱼"]
+  },
+  {
+    "word": "school",
+    "meaning": "学校",
+    "type": "meaning",
+    "choices": ["公园", "学校", "医院"]
+  },
+  {
+    "word": "book",
+    "meaning": "书",
+    "type": "picture",
+    "choices": ["book", "pencil", "bag"],
+    "choice_meanings": ["书", "铅笔", "书包"]
+  },
+  {
+    "word": "three",
+    "meaning": "3",
+    "type": "meaning",
+    "choices": ["2", "5", "3"]
+  },
+  {
+    "word": "rabbit",
+    "meaning": "兔子",
+    "type": "picture",
+    "choices": ["rabbit", "cat", "dog"],
+    "choice_meanings": ["兔子", "猫", "狗"]
+  }
+]
