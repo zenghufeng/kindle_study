@@ -1,0 +1,444 @@
+{
+  "new": {
+    "name": "新版教材（2025年起）",
+    "short": "新版",
+    "sources": [
+      "https://www.yeyulingfeng.com/wendang/91865005.html",
+      "https://yyld.51jiaoxi.com/ershang/njshbdb_danci.html",
+      "https://books.memocard.cn/books/1771/"
+    ],
+    "words": [
+      {
+        "word": "get up",
+        "meaning": "起床",
+        "unit": "Unit 1"
+      },
+      {
+        "word": "brush my teeth",
+        "meaning": "刷牙",
+        "unit": "Unit 1"
+      },
+      {
+        "word": "wash my face",
+        "meaning": "洗脸",
+        "unit": "Unit 1"
+      },
+      {
+        "word": "get dressed",
+        "meaning": "穿衣服",
+        "unit": "Unit 1"
+      },
+      {
+        "word": "have breakfast",
+        "meaning": "吃早餐",
+        "unit": "Unit 1"
+      },
+      {
+        "word": "on the desk",
+        "meaning": "在书桌上",
+        "unit": "Unit 2"
+      },
+      {
+        "word": "in the box",
+        "meaning": "在盒子里",
+        "unit": "Unit 2"
+      },
+      {
+        "word": "under the bed",
+        "meaning": "在床底下",
+        "unit": "Unit 2"
+      },
+      {
+        "word": "by car",
+        "meaning": "乘小汽车",
+        "unit": "Unit 3"
+      },
+      {
+        "word": "on foot",
+        "meaning": "步行",
+        "unit": "Unit 3"
+      },
+      {
+        "word": "by bus",
+        "meaning": "乘公共汽车",
+        "unit": "Unit 3"
+      },
+      {
+        "word": "run",
+        "meaning": "跑",
+        "unit": "Unit 4"
+      },
+      {
+        "word": "jump",
+        "meaning": "跳",
+        "unit": "Unit 4"
+      },
+      {
+        "word": "play ping-pong",
+        "meaning": "打乒乓球",
+        "unit": "Unit 4"
+      },
+      {
+        "word": "play basketball",
+        "meaning": "打篮球",
+        "unit": "Unit 4"
+      },
+      {
+        "word": "play football",
+        "meaning": "踢足球",
+        "unit": "Unit 4"
+      },
+      {
+        "word": "in the sky",
+        "meaning": "在天空中",
+        "unit": "Unit 5"
+      },
+      {
+        "word": "star",
+        "meaning": "星星",
+        "unit": "Unit 5"
+      },
+      {
+        "word": "sun",
+        "meaning": "太阳",
+        "unit": "Unit 5"
+      },
+      {
+        "word": "cloud",
+        "meaning": "云",
+        "unit": "Unit 5"
+      },
+      {
+        "word": "moon",
+        "meaning": "月亮",
+        "unit": "Unit 5"
+      },
+      {
+        "word": "in the sea",
+        "meaning": "在海里",
+        "unit": "Unit 6"
+      },
+      {
+        "word": "seahorse",
+        "meaning": "海马",
+        "unit": "Unit 6"
+      },
+      {
+        "word": "dolphin",
+        "meaning": "海豚",
+        "unit": "Unit 6"
+      },
+      {
+        "word": "clownfish",
+        "meaning": "小丑鱼",
+        "unit": "Unit 6"
+      },
+      {
+        "word": "spring",
+        "meaning": "春天",
+        "unit": "Unit 7"
+      },
+      {
+        "word": "summer",
+        "meaning": "夏天",
+        "unit": "Unit 7"
+      },
+      {
+        "word": "autumn",
+        "meaning": "秋天",
+        "unit": "Unit 7"
+      },
+      {
+        "word": "winter",
+        "meaning": "冬天",
+        "unit": "Unit 7"
+      },
+      {
+        "word": "fruit",
+        "meaning": "水果",
+        "unit": "Unit 8"
+      },
+      {
+        "word": "apple",
+        "meaning": "苹果",
+        "unit": "Unit 8"
+      },
+      {
+        "word": "pear",
+        "meaning": "梨",
+        "unit": "Unit 8"
+      },
+      {
+        "word": "banana",
+        "meaning": "香蕉",
+        "unit": "Unit 8"
+      },
+      {
+        "word": "grape",
+        "meaning": "葡萄",
+        "unit": "Unit 8"
+      },
+      {
+        "word": "orange",
+        "meaning": "橙子",
+        "unit": "Unit 8"
+      },
+      {
+        "word": "smell",
+        "meaning": "闻",
+        "unit": "Unit 9"
+      },
+      {
+        "word": "taste",
+        "meaning": "尝",
+        "unit": "Unit 9"
+      },
+      {
+        "word": "touch",
+        "meaning": "触摸",
+        "unit": "Unit 9"
+      },
+      {
+        "word": "see",
+        "meaning": "看见",
+        "unit": "Unit 9"
+      },
+      {
+        "word": "hear",
+        "meaning": "听见",
+        "unit": "Unit 9"
+      },
+      {
+        "word": "draw a picture",
+        "meaning": "画画",
+        "unit": "Unit 10"
+      },
+      {
+        "word": "read a book",
+        "meaning": "读书",
+        "unit": "Unit 10"
+      },
+      {
+        "word": "make breakfast",
+        "meaning": "做早餐",
+        "unit": "Unit 10"
+      }
+    ]
+  },
+  "old": {
+    "name": "旧版牛津上海版",
+    "short": "旧版",
+    "sources": [
+      "https://fanyi.kkabc.com/list/bk_29658c",
+      "http://www.qsbdc.com/learn_book/word_list.php?book_id=1422",
+      "https://word.threeher.cn/books/0eeabad6b5c975a4/"
+    ],
+    "words": [
+      {
+        "word": "morning",
+        "meaning": "早上",
+        "unit": "Module 1 Unit 1"
+      },
+      {
+        "word": "afternoon",
+        "meaning": "下午",
+        "unit": "Module 1 Unit 1"
+      },
+      {
+        "word": "evening",
+        "meaning": "傍晚",
+        "unit": "Module 1 Unit 1"
+      },
+      {
+        "word": "night",
+        "meaning": "夜晚",
+        "unit": "Module 1 Unit 1"
+      },
+      {
+        "word": "boy",
+        "meaning": "男孩",
+        "unit": "Module 1 Unit 2"
+      },
+      {
+        "word": "girl",
+        "meaning": "女孩",
+        "unit": "Module 1 Unit 2"
+      },
+      {
+        "word": "big",
+        "meaning": "大的",
+        "unit": "Module 1 Unit 2"
+      },
+      {
+        "word": "small",
+        "meaning": "小的",
+        "unit": "Module 1 Unit 2"
+      },
+      {
+        "word": "seven",
+        "meaning": "七",
+        "unit": "Module 1 Unit 3"
+      },
+      {
+        "word": "eight",
+        "meaning": "八",
+        "unit": "Module 1 Unit 3"
+      },
+      {
+        "word": "nine",
+        "meaning": "九",
+        "unit": "Module 1 Unit 3"
+      },
+      {
+        "word": "ten",
+        "meaning": "十",
+        "unit": "Module 1 Unit 3"
+      },
+      {
+        "word": "run",
+        "meaning": "跑",
+        "unit": "Module 2 Unit 1"
+      },
+      {
+        "word": "write",
+        "meaning": "写",
+        "unit": "Module 2 Unit 1"
+      },
+      {
+        "word": "swim",
+        "meaning": "游泳",
+        "unit": "Module 2 Unit 1"
+      },
+      {
+        "word": "fly",
+        "meaning": "飞",
+        "unit": "Module 2 Unit 1"
+      },
+      {
+        "word": "young",
+        "meaning": "年轻的",
+        "unit": "Module 2 Unit 2"
+      },
+      {
+        "word": "old",
+        "meaning": "年老的",
+        "unit": "Module 2 Unit 2"
+      },
+      {
+        "word": "hair",
+        "meaning": "头发",
+        "unit": "Module 2 Unit 3"
+      },
+      {
+        "word": "head",
+        "meaning": "头",
+        "unit": "Module 2 Unit 3"
+      },
+      {
+        "word": "face",
+        "meaning": "脸",
+        "unit": "Module 2 Unit 3"
+      },
+      {
+        "word": "slide",
+        "meaning": "滑梯",
+        "unit": "Module 3 Unit 1"
+      },
+      {
+        "word": "swing",
+        "meaning": "秋千",
+        "unit": "Module 3 Unit 1"
+      },
+      {
+        "word": "seesaw",
+        "meaning": "跷跷板",
+        "unit": "Module 3 Unit 1"
+      },
+      {
+        "word": "bag",
+        "meaning": "包",
+        "unit": "Module 3 Unit 2"
+      },
+      {
+        "word": "box",
+        "meaning": "盒子",
+        "unit": "Module 3 Unit 2"
+      },
+      {
+        "word": "desk",
+        "meaning": "书桌",
+        "unit": "Module 3 Unit 2"
+      },
+      {
+        "word": "chair",
+        "meaning": "椅子",
+        "unit": "Module 3 Unit 2"
+      },
+      {
+        "word": "bowl",
+        "meaning": "碗",
+        "unit": "Module 3 Unit 3"
+      },
+      {
+        "word": "plate",
+        "meaning": "盘子",
+        "unit": "Module 3 Unit 3"
+      },
+      {
+        "word": "spoon",
+        "meaning": "勺子",
+        "unit": "Module 3 Unit 3"
+      },
+      {
+        "word": "chopsticks",
+        "meaning": "筷子",
+        "unit": "Module 3 Unit 3"
+      },
+      {
+        "word": "sun",
+        "meaning": "太阳",
+        "unit": "Module 4 Unit 1"
+      },
+      {
+        "word": "moon",
+        "meaning": "月亮",
+        "unit": "Module 4 Unit 1"
+      },
+      {
+        "word": "star",
+        "meaning": "星星",
+        "unit": "Module 4 Unit 1"
+      },
+      {
+        "word": "fox",
+        "meaning": "狐狸",
+        "unit": "Module 4 Unit 2"
+      },
+      {
+        "word": "hippo",
+        "meaning": "河马",
+        "unit": "Module 4 Unit 2"
+      },
+      {
+        "word": "meat",
+        "meaning": "肉",
+        "unit": "Module 4 Unit 2"
+      },
+      {
+        "word": "grass",
+        "meaning": "草",
+        "unit": "Module 4 Unit 2"
+      },
+      {
+        "word": "flower",
+        "meaning": "花",
+        "unit": "Module 4 Unit 3"
+      },
+      {
+        "word": "tree",
+        "meaning": "树",
+        "unit": "Module 4 Unit 3"
+      }
+    ]
+  }
+}
