@@ -1,0 +1,270 @@
+{
+  "new": {
+    "name": "上海教育出版社 2025 年秋季新教材",
+    "sources": [
+      "https://www.yeyulingfeng.com/wendang/91865005.html",
+      "https://books.memocard.cn/books/1771/",
+      "https://yyld.51jiaoxi.com/ershang/njshbdb_danci.html"
+    ],
+    "words": [
+      {
+        "word": "get up",
+        "meaning": "起床",
+        "unit": "Unit 1",
+        "unit_title": "我的早晨"
+      },
+      {
+        "word": "brush my teeth",
+        "meaning": "刷牙",
+        "unit": "Unit 1",
+        "unit_title": "我的早晨"
+      },
+      {
+        "word": "wash my face",
+        "meaning": "洗脸",
+        "unit": "Unit 1",
+        "unit_title": "我的早晨"
+      },
+      {
+        "word": "get dressed",
+        "meaning": "穿上衣服",
+        "unit": "Unit 1",
+        "unit_title": "我的早晨"
+      },
+      {
+        "word": "have breakfast",
+        "meaning": "吃早餐",
+        "unit": "Unit 1",
+        "unit_title": "我的早晨"
+      },
+      {
+        "word": "on the desk",
+        "meaning": "在书桌上",
+        "unit": "Unit 2",
+        "unit_title": "我的房间"
+      },
+      {
+        "word": "in the box",
+        "meaning": "在盒子里",
+        "unit": "Unit 2",
+        "unit_title": "我的房间"
+      },
+      {
+        "word": "under the bed",
+        "meaning": "在床底下",
+        "unit": "Unit 2",
+        "unit_title": "我的房间"
+      },
+      {
+        "word": "by car",
+        "meaning": "乘小汽车",
+        "unit": "Unit 3",
+        "unit_title": "在路上"
+      },
+      {
+        "word": "on foot",
+        "meaning": "步行",
+        "unit": "Unit 3",
+        "unit_title": "在路上"
+      },
+      {
+        "word": "by bus",
+        "meaning": "乘公共汽车",
+        "unit": "Unit 3",
+        "unit_title": "在路上"
+      },
+      {
+        "word": "run",
+        "meaning": "跑",
+        "unit": "Unit 4",
+        "unit_title": "体育运动"
+      },
+      {
+        "word": "jump",
+        "meaning": "跳",
+        "unit": "Unit 4",
+        "unit_title": "体育运动"
+      },
+      {
+        "word": "play ping-pong",
+        "meaning": "打乒乓球",
+        "unit": "Unit 4",
+        "unit_title": "体育运动"
+      },
+      {
+        "word": "play basketball",
+        "meaning": "打篮球",
+        "unit": "Unit 4",
+        "unit_title": "体育运动"
+      },
+      {
+        "word": "play football",
+        "meaning": "踢足球",
+        "unit": "Unit 4",
+        "unit_title": "体育运动"
+      },
+      {
+        "word": "in the sky",
+        "meaning": "在天空中",
+        "unit": "Unit 5",
+        "unit_title": "在天空中"
+      },
+      {
+        "word": "star",
+        "meaning": "星星",
+        "unit": "Unit 5",
+        "unit_title": "在天空中"
+      },
+      {
+        "word": "sun",
+        "meaning": "太阳",
+        "unit": "Unit 5",
+        "unit_title": "在天空中"
+      },
+      {
+        "word": "cloud",
+        "meaning": "云",
+        "unit": "Unit 5",
+        "unit_title": "在天空中"
+      },
+      {
+        "word": "moon",
+        "meaning": "月亮",
+        "unit": "Unit 5",
+        "unit_title": "在天空中"
+      },
+      {
+        "word": "in the sea",
+        "meaning": "在海里",
+        "unit": "Unit 6",
+        "unit_title": "在海里"
+      },
+      {
+        "word": "seahorse",
+        "meaning": "海马",
+        "unit": "Unit 6",
+        "unit_title": "在海里"
+      },
+      {
+        "word": "dolphin",
+        "meaning": "海豚",
+        "unit": "Unit 6",
+        "unit_title": "在海里"
+      },
+      {
+        "word": "clownfish",
+        "meaning": "小丑鱼",
+        "unit": "Unit 6",
+        "unit_title": "在海里"
+      },
+      {
+        "word": "spring",
+        "meaning": "春天",
+        "unit": "Unit 7",
+        "unit_title": "四季"
+      },
+      {
+        "word": "summer",
+        "meaning": "夏天",
+        "unit": "Unit 7",
+        "unit_title": "四季"
+      },
+      {
+        "word": "autumn",
+        "meaning": "秋天",
+        "unit": "Unit 7",
+        "unit_title": "四季"
+      },
+      {
+        "word": "winter",
+        "meaning": "冬天",
+        "unit": "Unit 7",
+        "unit_title": "四季"
+      },
+      {
+        "word": "fruit",
+        "meaning": "水果",
+        "unit": "Unit 8",
+        "unit_title": "美味水果"
+      },
+      {
+        "word": "apple",
+        "meaning": "苹果",
+        "unit": "Unit 8",
+        "unit_title": "美味水果"
+      },
+      {
+        "word": "pear",
+        "meaning": "梨",
+        "unit": "Unit 8",
+        "unit_title": "美味水果"
+      },
+      {
+        "word": "banana",
+        "meaning": "香蕉",
+        "unit": "Unit 8",
+        "unit_title": "美味水果"
+      },
+      {
+        "word": "grape",
+        "meaning": "葡萄",
+        "unit": "Unit 8",
+        "unit_title": "美味水果"
+      },
+      {
+        "word": "orange",
+        "meaning": "橙子",
+        "unit": "Unit 8",
+        "unit_title": "美味水果"
+      },
+      {
+        "word": "smell",
+        "meaning": "闻",
+        "unit": "Unit 9",
+        "unit_title": "五种感官"
+      },
+      {
+        "word": "taste",
+        "meaning": "尝",
+        "unit": "Unit 9",
+        "unit_title": "五种感官"
+      },
+      {
+        "word": "touch",
+        "meaning": "触摸",
+        "unit": "Unit 9",
+        "unit_title": "五种感官"
+      },
+      {
+        "word": "see",
+        "meaning": "看见",
+        "unit": "Unit 9",
+        "unit_title": "五种感官"
+      },
+      {
+        "word": "hear",
+        "meaning": "听见",
+        "unit": "Unit 9",
+        "unit_title": "五种感官"
+      },
+      {
+        "word": "draw a picture",
+        "meaning": "画画",
+        "unit": "Unit 10",
+        "unit_title": "这就是我"
+      },
+      {
+        "word": "read a book",
+        "meaning": "读书",
+        "unit": "Unit 10",
+        "unit_title": "这就是我"
+      },
+      {
+        "word": "make breakfast",
+        "meaning": "做早餐",
+        "unit": "Unit 10",
+        "unit_title": "这就是我"
+      }
+    ]
+  }
+}
