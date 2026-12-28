@@ -132,6 +132,8 @@ def verify(base, pages, data):
     for edition, info in data.items():
         levels = split_levels(info["words"])
         levels_by_edition[edition] = levels
+        assert [len(level) for level in levels] == [5, 3, 3, 5, 5, 4, 4, 6, 5, 3]
+        assert [level[0]["unit"] for level in levels] == [f"Unit {i}" for i in range(1, 11)]
         assert [w for level in levels for w in level] == info["words"]
         for li, level in enumerate(levels):
             seed = (100 if edition == "new" else 200) + li
@@ -162,7 +164,7 @@ def verify(base, pages, data):
         if key == "start" or "-menu" in key:
             assert links, key
             for label, target in links:
-                match = re.fullmatch(r"(new|old)-l(\d+)-w1-s0", target)
+                match = re.fullmatch(r"(new)-l(\d+)-w1-s0", target)
                 if match:
                     edition, li = match.group(1), int(match.group(2)) - 1
                     stack.append((target, (edition, li, 0, 0, False, 2)))
@@ -185,11 +187,11 @@ def verify(base, pages, data):
             check_snake(route[-1]["correct"]["end"])
             finals.setdefault((edition, li), set()).add(score)
             for label, target in links:
-                if label == "玩下一关":
+                if label == "玩下一单元":
                     stack.append((target, (edition, li + 1, 0, 0, False, 2)))
-                elif label == "再玩这一关":
+                elif label == "再玩这一单元":
                     stack.append((target, (edition, li, 0, 0, False, 2)))
-                elif label in ("选择其他关卡", "返回首页"):
+                elif label in ("选择其他单元", "返回首页"):
                     stack.append((target, None))
                 else:
                     raise AssertionError((key, label))
@@ -266,12 +268,12 @@ def verify(base, pages, data):
     toc_files = list(base.rglob("*.ncx"))
     assert toc_files, "缺少目录"
     toc = toc_files[0].read_text(encoding="utf-8")
-    for label in ("首页", "新版教材（2025年起）", "旧版牛津上海版"):
+    for label in ("首页", "第 1–5 单元", "第 6–10 单元"):
         assert label in toc, (label, toc)
 
     print(
         f"验证通过：{len(pages)} 个页面，{link_count} 个链接；"
-        f"新版 {len(eaten['new'])} 个词条，旧版 {len(eaten['old'])} 个词条；"
+        f"共 {len(eaten['new'])} 个词条；"
         "移动、增长、得分、重试和重新开始均正确。"
     )
 
@@ -350,7 +352,7 @@ def browser_check(pages, data, screenshots):
                 assert not item["overflow"], (key, item)
             max_height = max(max_height, metrics["bottom"])
 
-        from build import split_levels
+        from build import split_levels, unit_label
 
         saved = []
 
@@ -367,10 +369,10 @@ def browser_check(pages, data, screenshots):
                 open_page("start")
                 if edition == "new" and mode == "correct":
                     capture("01-home")
-                tap(info["name"])
+                tap("第 1–5 单元")
                 if edition == "new" and mode == "correct":
                     capture("02-levels")
-                tap(f"第 1 关：{levels[0][0]['word']}")
+                tap(unit_label(0, levels[0]))
 
                 # Play every level sequentially in the mixed run; otherwise one level.
                 play_levels = levels if mode == "mixed" else levels[:1]
@@ -406,21 +408,21 @@ def browser_check(pages, data, screenshots):
                     if edition == "new" and mode == "mixed" and li == 0:
                         capture("06-score")
                     if li + 1 < len(play_levels):
-                        tap("玩下一关")
+                        tap("玩下一单元")
                 tap("返回首页")
                 assert current() == "start"
-                print(f"浏览器触摸测试通过：{info['name']}，{mode}，{len(play_levels)} 关")
+                print(f"浏览器触摸测试通过：{info['name']}，{mode}，{len(play_levels)} 单元")
 
             # Open the last level through the second menu page and restart it.
             open_page("start")
-            tap(info["name"])
-            tap("更多关卡")
+            tap("第 1–5 单元")
+            tap("更多单元")
             last = len(levels) - 1
-            tap(f"第 {last + 1} 关：{levels[last][0]['word']}")
+            tap(unit_label(last, levels[last]))
             for word in levels[last]:
                 tap(word["word"])
-            assert "全部关卡完成！" in page.locator("body").inner_text()
-            tap("再玩这一关")
+            assert "全部单元完成！" in page.locator("body").inner_text()
+            tap("再玩这一单元")
             assert "得分：0　长度：2" in page.locator("body").inner_text()
 
         browser.close()

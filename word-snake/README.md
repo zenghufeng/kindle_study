@@ -9,7 +9,7 @@
 1. 用支持数据传输的 Micro-USB 线连接 Kindle 和电脑。
 2. 把 `Word_Snake_Grade2.azw3` 复制到 Kindle 的 **`documents`** 文件夹。
 3. 安全弹出 Kindle，在书库中打开 **《单词贪吃蛇》**，竖屏使用。
-4. 根据孩子的课本选择教材版本和关卡。
+4. 在首页选择要玩的单元。
 
 Kindle 会记住上次阅读位置。要回到首页，可点屏幕顶部，进入目录，选择“首页”。
 
@@ -18,7 +18,7 @@ Kindle 会记住上次阅读位置。要回到首页，可点屏幕顶部，进�
 - 屏幕上方显示一个中文意思。棋盘上的 A、B 是两个英文单词，下方的大按钮写着方向和对应单词。
 - 点正确的方向键，小蛇会直线前进一到两格，吃掉单词并长一节。
 - 第一次就吃对得 1 分。选错时会显示所选单词的意思，小蛇不动；再选正确方向，小蛇仍会吃掉单词并变长，但这个单词不得分。
-- 每关 4 到 5 个单词。小蛇从 2 节开始，每关结束时显示得分和长度。
+- 共 10 个单元，每个单元 3 到 6 个单词或短语。小蛇从 2 节开始，每个单元结束时显示得分和长度。
 
 ## 设备限制
 
@@ -30,12 +30,11 @@ Kindle 自带的网页浏览器支持 JavaScript，但需要通过网络打开�
 
 ## 单词来源
 
-同一个文件包含两个版本，请按孩子实际使用的课本选择：
+与拼写游戏使用相同的词汇：上海教育出版社《小学英语 二年级上册》（2025 年秋季启用的新教材），共 10 个单元、43 个单词和短语。英文、中文释义和单元划分均保持一致。
 
-- **新版教材（2025年起）**：上海教育出版社《小学英语 二年级上册》，共 10 个单元、43 个单词和短语。依据该教材第 65–66 页 Word bank 的[公开预览](https://www.yeyulingfeng.com/wendang/91865005.html)，并与[教习网](https://yyld.51jiaoxi.com/ershang/njshbdb_danci.html)和[麦喵教材资料](https://books.memocard.cn/books/1771/)交叉核对。教材目录和 Word bank 都包含 `get dressed`，因此本游戏也收录了这个短语。上海市教委的[2025 年秋季教学用书目录](https://edu.sh.gov.cn/mbjy_fgwx_qt/20250815/a8a2ddc32dce4701af24f663381cf45c.html)列出了这本二年级第一学期英语教材。
-- **旧版牛津上海版**：《牛津英语（上海版）》二年级第一学期，共 4 个模块、41 个核心单词。依据[轻松背单词](http://www.qsbdc.com/learn_book/word_list.php?book_id=1422)的四个模块词表，并与[开开英语翻译](https://fanyi.kkabc.com/list/bk_29658c)及[抗遗忘单词表](https://word.threeher.cn/books/0eeabad6b5c975a4/)交叉核对。这里收录的是这些来源共同列出的核心单词，课文中的其他词语未全部收录。
+依据该教材第 65–66 页 Word bank 的[公开预览](https://www.yeyulingfeng.com/wendang/91865005.html)，并与[教习网](https://yyld.51jiaoxi.com/ershang/njshbdb_danci.html)和[麦喵教材资料](https://books.memocard.cn/books/1771/)交叉核对。教材目录和 Word bank 都包含 `get dressed`，因此本游戏也收录了这个短语。上海市教委的[2025 年秋季教学用书目录](https://edu.sh.gov.cn/mbjy_fgwx_qt/20250815/a8a2ddc32dce4701af24f663381cf45c.html)列出了这本二年级第一学期英语教材。
 
-词条保存在 `words.json` 中。中文释义为适合儿童阅读的简短译法。
+词条保存在 `words.json` 中。如果孩子使用的是按 Module 编排的旧版课本，词汇会不同。
 
 ## 验证
 

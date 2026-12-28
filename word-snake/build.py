@@ -155,15 +155,17 @@ def plan_route(seed, count):
 
 
 def split_levels(words):
-    count = (len(words) + 4) // 5
-    base, extra = divmod(len(words), count)
+    """Each level corresponds to one textbook unit."""
     levels = []
-    offset = 0
-    for i in range(count):
-        size = base + (1 if i < extra else 0)
-        levels.append(words[offset:offset + size])
-        offset += size
+    for word in words:
+        if not levels or levels[-1][0]["unit"] != word["unit"]:
+            levels.append([])
+        levels[-1].append(word)
     return levels
+
+
+def unit_label(index, level):
+    return f"第 {index + 1} 单元：{level[0]['unit_title']}"
 
 
 class Book:
@@ -267,8 +269,8 @@ def make_book(data):
     home += para("看中文，点方向键吃单词。")
     home += para("吃对了，小蛇就变长。")
     home += para("第一次吃对，得 1 分。")
-    home += link("new-menu", "新版教材（2025年起）")
-    home += link("old-menu", "旧版牛津上海版")
+    home += link("new-menu", "第 1–5 单元")
+    home += link("new-menu2", "第 6–10 单元")
     book.add("start", home)
 
     for edition, info in data.items():
@@ -279,16 +281,15 @@ def make_book(data):
 
         for g, group in enumerate(groups):
             key = f"{edition}-menu" if g == 0 else f"{edition}-menu{g + 1}"
-            body = para(info["name"], "title")
-            body += para("选择一关开始玩")
+            body = para(TITLE, "title")
+            body += para("选择一个单元开始玩")
             for li in group:
-                first = levels[li][0]["word"]
                 body += link(
                     f"{edition}-l{li + 1}-w1-s0",
-                    f"第 {li + 1} 关：{first}",
+                    unit_label(li, levels[li]),
                 )
             if g + 1 < len(groups):
-                body += link(f"{edition}-menu{g + 2}", "更多关卡")
+                body += link(f"{edition}-menu{g + 2}", "更多单元")
             book.add(key, body)
 
         for li, level in enumerate(levels):
@@ -321,7 +322,7 @@ def make_book(data):
 
                 for score in range(k + 1):
                     status = para(
-                        f"第 {li + 1} 关　得分：{score}　长度：{len(step['snake'])}",
+                        f"第 {li + 1} 单元　得分：{score}　长度：{len(step['snake'])}",
                         "status",
                     )
                     prompt = para(f"请吃：“{word['meaning']}”", "prompt")
@@ -391,9 +392,9 @@ def make_book(data):
                     if not first_try and score == len(level):
                         continue
                     title = (
-                        f"第 {li + 1} 关完成！"
+                        f"第 {li + 1} 单元完成！"
                         if li + 1 < len(levels)
-                        else "全部关卡完成！"
+                        else "全部单元完成！"
                     )
                     body = para(title, "end-title")
                     body += para(
@@ -411,11 +412,11 @@ def make_book(data):
                         "prompt",
                     )
                     if li + 1 < len(levels):
-                        body += link(f"{edition}-l{li + 2}-w1-s0", "玩下一关")
+                        body += link(f"{edition}-l{li + 2}-w1-s0", "玩下一单元")
                     else:
-                        body += link(play_key(0, 0), "再玩这一关")
+                        body += link(play_key(0, 0), "再玩这一单元")
                     menu = f"{edition}-menu" if li < 5 else f"{edition}-menu2"
-                    body += link(menu, "选择其他关卡")
+                    body += link(menu, "选择其他单元")
                     body += link("start", "返回首页")
                     book.add(end_key(score) + suffix, body)
     return book
@@ -478,7 +479,7 @@ def build_epub(path, data):
             f'<item id="img-{name}" href="images/{name}.png" media-type="image/png"/>'
         )
 
-    toc = [("start", "首页"), ("new-menu", "新版教材（2025年起）"), ("old-menu", "旧版牛津上海版")]
+    toc = [("start", "首页"), ("new-menu", "第 1–5 单元"), ("new-menu2", "第 6–10 单元")]
     nav = "".join(
         f'<navPoint id="nav-{key}" playOrder="{i}">'
         f"<navLabel><text>{esc(label)}</text></navLabel>"
