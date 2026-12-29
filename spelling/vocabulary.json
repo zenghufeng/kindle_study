@@ -1,0 +1,252 @@
+{
+  "edition": "上海教育出版社《小学英语》二年级上册（2025年秋季启用的新教材）",
+  "sources": [
+    "https://www.yeyulingfeng.com/wendang/91865005.html",
+    "https://books.memocard.cn/books/1771/",
+    "https://yyld.51jiaoxi.com/ershang/njshbdb_danci.html"
+  ],
+  "units": [
+    {
+      "unit": 1,
+      "title": "My morning",
+      "title_zh": "我的早晨",
+      "words": [
+        {
+          "word": "get up",
+          "meaning": "起床"
+        },
+        {
+          "word": "brush my teeth",
+          "meaning": "刷牙"
+        },
+        {
+          "word": "wash my face",
+          "meaning": "洗脸"
+        },
+        {
+          "word": "get dressed",
+          "meaning": "穿上衣服"
+        },
+        {
+          "word": "have breakfast",
+          "meaning": "吃早餐"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "My room",
+      "title_zh": "我的房间",
+      "words": [
+        {
+          "word": "on the desk",
+          "meaning": "在书桌上"
+        },
+        {
+          "word": "in the box",
+          "meaning": "在盒子里"
+        },
+        {
+          "word": "under the bed",
+          "meaning": "在床底下"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "On the way",
+      "title_zh": "在路上",
+      "words": [
+        {
+          "word": "by car",
+          "meaning": "乘小汽车"
+        },
+        {
+          "word": "on foot",
+          "meaning": "步行"
+        },
+        {
+          "word": "by bus",
+          "meaning": "乘公共汽车"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Playing sports",
+      "title_zh": "体育运动",
+      "words": [
+        {
+          "word": "run",
+          "meaning": "跑"
+        },
+        {
+          "word": "jump",
+          "meaning": "跳"
+        },
+        {
+          "word": "play ping-pong",
+          "meaning": "打乒乓球"
+        },
+        {
+          "word": "play basketball",
+          "meaning": "打篮球"
+        },
+        {
+          "word": "play football",
+          "meaning": "踢足球"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "In the sky",
+      "title_zh": "在天空中",
+      "words": [
+        {
+          "word": "in the sky",
+          "meaning": "在天空中"
+        },
+        {
+          "word": "star",
+          "meaning": "星星"
+        },
+        {
+          "word": "sun",
+          "meaning": "太阳"
+        },
+        {
+          "word": "cloud",
+          "meaning": "云"
+        },
+        {
+          "word": "moon",
+          "meaning": "月亮"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "In the sea",
+      "title_zh": "在海里",
+      "words": [
+        {
+          "word": "in the sea",
+          "meaning": "在海里"
+        },
+        {
+          "word": "seahorse",
+          "meaning": "海马"
+        },
+        {
+          "word": "dolphin",
+          "meaning": "海豚"
+        },
+        {
+          "word": "clownfish",
+          "meaning": "小丑鱼"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "title": "Seasons",
+      "title_zh": "四季",
+      "words": [
+        {
+          "word": "spring",
+          "meaning": "春天"
+        },
+        {
+          "word": "summer",
+          "meaning": "夏天"
+        },
+        {
+          "word": "autumn",
+          "meaning": "秋天"
+        },
+        {
+          "word": "winter",
+          "meaning": "冬天"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "title": "Yummy fruit",
+      "title_zh": "美味水果",
+      "words": [
+        {
+          "word": "fruit",
+          "meaning": "水果"
+        },
+        {
+          "word": "apple",
+          "meaning": "苹果"
+        },
+        {
+          "word": "pear",
+          "meaning": "梨"
+        },
+        {
+          "word": "banana",
+          "meaning": "香蕉"
+        },
+        {
+          "word": "grape",
+          "meaning": "葡萄"
+        },
+        {
+          "word": "orange",
+          "meaning": "橙子"
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "title": "The five senses",
+      "title_zh": "五种感官",
+      "words": [
+        {
+          "word": "smell",
+          "meaning": "闻"
+        },
+        {
+          "word": "taste",
+          "meaning": "尝"
+        },
+        {
+          "word": "touch",
+          "meaning": "触摸"
+        },
+        {
+          "word": "see",
+          "meaning": "看见"
+        },
+        {
+          "word": "hear",
+          "meaning": "听见"
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "title": "This is me",
+      "title_zh": "这就是我",
+      "words": [
+        {
+          "word": "draw a picture",
+          "meaning": "画画"
+        },
+        {
+          "word": "read a book",
+          "meaning": "读书"
+        },
+        {
+          "word": "make breakfast",
+          "meaning": "做早餐"
+        }
+      ]
+    }
+  ]
+}
