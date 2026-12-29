@@ -203,16 +203,25 @@ def verify(pages, data):
         if kind == "play":
             _, _, _, score, pos, error = st
             assert f"得分：{score}" in compact(text(by_class(page, "header")[0])), (key, body, st)
-            shown = compact(text(by_class(page, "spelling")[0]))
-            expected_shown = ""
+            area = by_class(page, "spelling")[0]
+            rows = [e for e in area.iter() if local(e.tag) == "tr"]
+            assert len(rows) == 1, (key, "拼写区应只有一行")
+            blanks = by_class(page, "blank")
+            shown = [text(e) for e in blanks]
+            expected_shown = []
             for j, c in enumerate(letters):
                 if j < pos:
-                    expected_shown += c
+                    expected_shown.append(c)
                 elif j == pos and error:
-                    expected_shown += "×"
+                    expected_shown.append("×")
                 else:
-                    expected_shown += "□"
+                    expected_shown.append("")
             assert shown == expected_shown, (key, shown, expected_shown, st)
+            gaps = sum(
+                1 for e in rows[0]
+                if (e.get("class") or "").startswith("gap")
+            )
+            assert gaps == word.count(" "), (key, gaps, word)
 
             # The required visual order: picture and Chinese, spelling, letter choices.
             root = next(e for e in page["body"] if e.get("id"))
@@ -253,7 +262,7 @@ def verify(pages, data):
         assert kind == "result", st
         _, _, _, score, correct = st
         assert f"得分：{score}" in body, (key, body, st)
-        assert text(by_class(page, "spelling")[0]) == word, (key, body)
+        assert text(by_class(page, "answer")[0]) == word, (key, body)
         if correct:
             assert "答对了！加1分" in body, (key, body)
         else:
@@ -300,7 +309,7 @@ def browser_check(pages, data, visited, screenshots):
             executable_path=executable, args=["--no-sandbox"]
         ) if executable else pw.chromium.launch()
         context = browser.new_context(
-            viewport={"width": 600, "height": 720},
+            viewport={"width": 600, "height": 800},
             has_touch=True,
             is_mobile=False,
         )
@@ -357,22 +366,29 @@ def browser_check(pages, data, visited, screenshots):
               });
               const images = [...document.images].every(i => i.complete && i.naturalWidth > 0);
               const children = [...document.querySelector('body > div').children];
-              const overflow = [...document.querySelectorAll('.spelling, .spelling *')]
-                .some(e => {
-                  const r = e.getBoundingClientRect();
-                  return r.left < 0 || r.right > 600 || e.scrollWidth > e.clientWidth + 2;
-                });
+              const blanks = [...document.querySelectorAll('.blank')];
+              const rects = blanks.map(e => e.getBoundingClientRect());
+              const overflow = rects.some(r => r.left < 0 || r.right > 600 || r.width < 20);
+              const oneLine = rects.every(r => Math.abs(r.bottom - rects[0].bottom) < 1);
+              const underlined = blanks.every(e =>
+                parseFloat(getComputedStyle(e).borderBottomWidth) >= 2);
+              const font = blanks.length ? parseFloat(getComputedStyle(blanks[0]).fontSize) : null;
               return {
                 bottom: Math.max(...children.map(e => e.getBoundingClientRect().bottom)),
                 width: document.documentElement.scrollWidth,
-                links, images, overflow
+                links, images, overflow, oneLine, underlined, font
               };
             }""")
             assert metrics["images"], key
             assert metrics["width"] <= 600 and not metrics["overflow"], (key, metrics)
-            assert metrics["bottom"] <= 720, (key, metrics)
+            assert metrics["oneLine"] and metrics["underlined"], (key, metrics)
+            if metrics["font"] is not None:
+                assert metrics["font"] > 1.35 * 26, (key, metrics["font"])
+            assert metrics["bottom"] <= 800, (key, metrics)
             for link in metrics["links"]:
                 assert link["width"] >= 100 and link["height"] >= 55, (key, link)
+                if len(link["label"]) == 1:
+                    assert link["height"] >= 110, (key, link)
                 assert link["left"] >= 0 and link["right"] <= 600, (key, link)
                 min_width = min(min_width, link["width"])
                 min_height = min(min_height, link["height"])
@@ -457,11 +473,13 @@ def browser_check(pages, data, visited, screenshots):
                         tap(c)
             tap("查看本单元得分")
             page.screenshot(path=str(screenshots / "06-score.png"))
+            open_page("u4-w4-s0-p6")
+            page.screenshot(path=str(screenshots / "07-long-phrase.png"))
 
         browser.close()
         print(
             f"浏览器布局检查通过：{len(samples)} 个代表页面，"
-            f"最大内容高度 {max_height:.0f}/720 像素，"
+            f"最大内容高度 {max_height:.0f}/800 像素，"
             f"最小按钮 {min_width:.0f} × {min_height:.0f} 像素（分别取最小值）。"
         )
 

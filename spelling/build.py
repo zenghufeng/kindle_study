@@ -40,13 +40,20 @@ body {
   line-height: 1.2;
 }
 p { margin: 0.25em 0; padding: 0; text-indent: 0; text-align: center; }
-.header { font-size: 0.95em; margin: 0 0 0.2em 0; }
+.header { font-size: 0.95em; font-weight: bold; margin: 0 0 0.1em 0; }
 .title { font-size: 1.8em; font-weight: bold; margin: 0.3em 0; }
 .picture { margin: 0; }
 img { width: 320px; height: 160px; }
-.meaning { font-size: 1.5em; font-weight: bold; margin: 0.1em 0 0.2em 0; }
+.meaning { font-size: 1.4em; font-weight: bold; margin: 0.05em 0 0.1em 0; }
 .spelling {
-  font-size: 1.35em;
+  font-weight: bold;
+  padding: 24px 0 22px 0;
+  margin: 0;
+  line-height: 1.15;
+  text-align: center;
+}
+.answer {
+  font-size: 1.6em;
   font-weight: bold;
   border-top: 2px solid #000000;
   border-bottom: 2px solid #000000;
@@ -55,19 +62,30 @@ img { width: 320px; height: 160px; }
   line-height: 1.3;
   text-align: center;
 }
-.nw { white-space: nowrap; letter-spacing: 0.08em; }
-.feedback { font-size: 0.95em; margin: 0.2em 0; }
+.feedback { font-size: 0.9em; margin: 0.1em 0 0.15em 0; }
 .result { font-size: 1.6em; font-weight: bold; margin: 0.3em 0; }
-table { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; margin: 0; }
+table { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; margin: 0; }
 td { padding: 0; text-align: center; vertical-align: middle; }
+table.slots { width: 100%; border-collapse: collapse; border-spacing: 0; table-layout: fixed; margin: 0; }
+td.slot { padding: 0; vertical-align: bottom; white-space: nowrap; }
+td.gap, td.side { padding: 0; }
+span.blank {
+  display: block;
+  border-bottom: 3px solid #000000;
+  margin: 0 3px;
+  padding: 0 0 2px 0;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.15;
+}
 a.letter, span.letter {
   display: block;
-  border: 2px solid #000000;
-  border-radius: 6px;
-  padding: 0.18em 0;
-  font-size: 1.5em;
+  border: 3px solid #000000;
+  border-radius: 8px;
+  padding: 0.26em 0;
+  font-size: 2.6em;
   font-weight: bold;
-  line-height: 1.1;
+  line-height: 1;
   color: #000000;
   text-align: center;
   text-decoration: none;
@@ -76,13 +94,13 @@ a.control, span.control {
   display: block;
   border: 2px solid #000000;
   border-radius: 6px;
-  padding: 0.55em 0.05em;
+  padding: 0.45em 0.05em;
   font-size: 1em;
   font-weight: bold;
   line-height: 1.2;
   color: #000000;
   text-align: center;
-  text-decoration: underline;
+  text-decoration: none;
 }
 span.control { border-color: #aaaaaa; color: #777777; text-decoration: none; }
 a.button {
@@ -144,31 +162,59 @@ def choices_of(word):
     return choices
 
 
+def columns_for(count):
+    """Keep the letter choices to at most two rows of large buttons."""
+    return 3 if count <= 3 else min(5, (count + 1) // 2)
+
+
 def spelling(word, count, error=False):
-    """Show entered letters and blanks; spaces between words are filled automatically."""
-    groups = []
+    """One line of underline blanks. A single table row cannot wrap."""
+    parts = word.split(" ")
+    letters = letters_of(word)
+    gap = 0.6
+    units = len(letters) + gap * (len(parts) - 1)
+    # Widths are percentages of the reading area, so the row stays on one line.
+    pitch = min(10.5, 100 / units)
+    side = (100 - pitch * units) / 2
+    if side <= 0.5:
+        pitch, side = 100 / units, 0
+    # Font size in em, assuming a 26px base font on a ~580px reading width.
+    pitch_px = pitch / 100 * 580
+    widest = max({"m": 0.88, "w": 0.74}.get(c, 0.64) for c in letters)
+    font = min(2.7, int(pitch_px / widest / 26 * 10) / 10)
+
+    def pct(width):
+        return f"{int(width * 100) / 100:.2f}%"
+
+    def spacer(cls, width):
+        return f'<td class="{cls}" style="width:{pct(width)}"></td>'
+
+    cells = []
+    if side > 0.5:
+        cells.append(spacer("side", side))
     used = 0
-    for part in word.split(" "):
-        chars = []
+    for i, part in enumerate(parts):
+        if i:
+            cells.append(spacer("gap", pitch * gap))
         for c in part:
             if used < count:
-                chars.append(esc(c))
+                content = esc(c)
             elif used == count and error:
-                chars.append("×")
+                content = "×"
             else:
-                chars.append("□")
+                content = "&#160;"
+            cells.append(
+                f'<td class="slot" style="width:{pct(pitch)}">'
+                f'<span class="blank">{content}</span></td>'
+            )
             used += 1
-        groups.append('<span class="nw">' + "&#8202;".join(chars) + "</span>")
-
-    separator = "&#160;&#160;&#160;"
-    if len(word) > 10 and len(groups) > 1:
-        split = 1
-        if len(groups) == 3 and len(word.split(" ")[0]) <= 3:
-            split = 2
-        content = separator.join(groups[:split]) + "<br/>" + separator.join(groups[split:])
-    else:
-        content = separator.join(groups)
-    return f'<p class="spelling">{content}</p>\n'
+    if side > 0.5:
+        cells.append(spacer("side", side))
+    return (
+        '<div class="spelling">'
+        f'<table class="slots" style="font-size:{font:.1f}em"><tr>{"".join(cells)}</tr></table>'
+        "</div>\n"
+    )
 
 
 def state(u, w, s, p, error=False):
@@ -208,7 +254,7 @@ def make_logical_pages(data):
             word = item["word"]
             letters = letters_of(word)
             choices = choices_of(word)
-            columns = 4 if len(choices) <= 8 else 5
+            columns = columns_for(len(choices))
             picture = (
                 f'<p class="picture"><img src="images/{image_name(word)}" '
                 f'alt="题目图片" width="320" height="160"/></p>\n'
@@ -283,7 +329,7 @@ def make_logical_pages(data):
                         f'<p class="header">第{u}单元　{w + 1}/{n}题</p>\n'
                         + picture
                         + f'<p class="result">{message}</p>\n'
-                        + f'<p class="spelling">{esc(word)}</p>\n'
+                        + f'<p class="answer">{esc(word)}</p>\n'
                         + f'<p class="meaning">得分：{new_score}</p>\n'
                         + link(target, "下一题" if w + 1 < n else "查看本单元得分")
                     )
